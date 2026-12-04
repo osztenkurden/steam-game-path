@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/osztenkurden/steam-game-path/compare/v4.0.2...v4.1.0) (2026-12-04)
+
+
+### Features
+
+* expose additional utilities ([bea9c74](https://github.com/osztenkurden/steam-game-path/commit/bea9c741fd6b083ea58856e0fcd71190da5a29f5))
+
 ## [4.0.2](https://github.com/osztenkurden/steam-game-path/compare/v4.0.1...v4.0.2) (2026-09-18)
 
 
