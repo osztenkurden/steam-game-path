@@ -15,7 +15,7 @@
 
 `steam-game-path` locates Steam, reads its library configuration, and checks game manifests for an installed game. Use it to find game files across the default installation and additional Steam libraries on Windows, Linux, and macOS.
 
-Path lookups are synchronous and use local files. The package has zero runtime dependencies, including its own [VDF parser](docs/vdf.md).
+Path lookups are synchronous and use local files. The package has zero runtime dependencies, including its own [VDF parser](docs/vdf.md), which `steam-game-path/vdf` exports with a writer.
 
 ## Quick start
 
@@ -84,6 +84,8 @@ Game lookups return `{ success: true, game, steam, issues }` or `{ success: fals
 
 > [!IMPORTANT]
 > `getGamePath()` now always returns an object. Replace old `if (!result)` or `if (!result.game)` checks with `if (!result.success)` and read `result.reason` on failure. Successful `game` objects also include `appId`.
+
+To read or write VDF files yourself, import `parse` and `stringify` from `steam-game-path/vdf`, which also works in browsers. See [VDF parsing and writing](docs/vdf.md).
 
 ### Choose a Steam installation
 

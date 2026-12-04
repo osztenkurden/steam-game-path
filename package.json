@@ -7,13 +7,14 @@
 	"sideEffects": false,
 	"exports": {
 		".": "./dist/index.mjs",
+		"./vdf": "./dist/vdf.mjs",
 		"./package.json": "./package.json"
 	},
 	"files": [
 		"dist"
 	],
 	"scripts": {
-		"build": "tsdown tsc/index.ts --minify",
+		"build": "tsdown tsc/index.ts tsc/vdf.ts --minify",
 		"test": "node --test",
 		"typecheck": "tsc",
 		"prettier": "prettier --config .prettierrc --write **/*.ts"

@@ -95,9 +95,19 @@ The presence of a manifest and installation directory does not verify every game
 
 `getSteamLibraries(steamPath: string): string[] | null` reads the configuration directly. It supports legacy string entries and modern object entries, ignores non-numeric metadata fields, and skips empty entries. It returns `null` for missing, unreadable, or invalid configuration. Unlike game lookup, it does not deduplicate paths or add the default library.
 
+## VDF parsing and writing
+
+```typescript
+import { parse, stringify, VdfSyntaxError } from 'steam-game-path/vdf';
+```
+
+`parse(text, options?)` reads text KeyValues (KV1) with string values; `stringify(object, options?)` writes it back. `steam-game-path/vdf` imports no Node.js modules, so it also works in browsers. [VDF parsing and writing](vdf.md) describes the syntax, options, and errors.
+
 ## Exported types
 
 `GamePathOptions`, `GamePathResult`, `InstalledGame`, `InstalledGamesResult`, `SteamInstallation`, `LookupFailure`, `LookupFailureReason`, `SteamFailureReason`, and `LookupIssue` are exported from `steam-game-path`.
+
+`VdfObject`, `VdfValue`, `ParseOptions`, `StringifyOptions`, `CoercedVdfObject`, `CoercedVdfValue`, and `VdfScalar` are exported from `steam-game-path/vdf`.
 
 ## Migration
 

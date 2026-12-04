@@ -32,7 +32,7 @@ function readGame(appId: number, library: string): ManifestResult {
 	let name: string;
 	let directory: string;
 	try {
-		const parsed: unknown = parse(content, { coerceValues: false });
+		const parsed: unknown = parse(content);
 		const state = isRecord(parsed) ? parsed.AppState : undefined;
 		if (
 			!isRecord(state) ||

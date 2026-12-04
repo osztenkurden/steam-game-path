@@ -61,7 +61,7 @@ function readLibraryConfig(steamPath: string): LibraryConfig {
 	}
 
 	try {
-		const parsed: unknown = parse(content, { coerceValues: false });
+		const parsed: unknown = parse(content);
 		const section = isRecord(parsed) ? (parsed.LibraryFolders ?? parsed.libraryfolders) : undefined;
 		if (!isRecord(section)) throw new Error('Missing library section');
 		const libraries: string[] = [];
